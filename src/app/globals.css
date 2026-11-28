@@ -1,0 +1,57 @@
+:root { --bg:#f2f4f8; --fg:#14171f; --accent:#e8590c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b0d14; --fg:#e8ecf5; --accent:#ff8a3d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+.center { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
+.card { width:100%; max-width:380px; background:rgba(127,127,127,.12); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:12px; }
+.card h1 { margin:0 0 4px; font-size:28px; background:linear-gradient(90deg,#ff6a1f,#ffd24a,#3fb8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+input { font:inherit; padding:10px 12px; border-radius:9px; border:1px solid rgba(127,127,127,.4); background:transparent; color:inherit; width:100%; }
+button { font:inherit; font-weight:700; border:0; border-radius:10px; padding:10px 18px; background:var(--accent); color:#fff; cursor:pointer; }
+button.alt { background:#2a8de0; }
+button.link { background:none; color:inherit; text-decoration:underline; font-weight:400; padding:4px; }
+.err { color:#ff5a5a; font-size:14px; min-height:18px; }
+.wrap { position:relative; width:min(100%, 960px, calc((100vh - 8px) * 1.6)); width:min(100%, 960px, calc((100dvh - 8px) * 1.6)); margin:0 auto; padding:8px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+canvas { width:100%; height:auto; aspect-ratio:960 / 600; display:block; border-radius:12px; background:#000; touch-action:none; }
+.menu { position:absolute; left:16px; top:16px; z-index:5; padding:4px 10px; font-size:12px; opacity:.8; }
+.ov { position:absolute; inset:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(5,7,12,.85); border-radius:12px; color:#fff; text-align:center; padding:12px; overflow:auto; }
+.ov h1 { margin:0; font-size:clamp(26px,6vw,48px); letter-spacing:2px; background:linear-gradient(90deg,#ff6a1f,#ffd24a,#3fb8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.help { font-size:13px; line-height:1.6; opacity:.92; max-width:660px; } .help b { color:#ffd24a; }
+.row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; }
+.row input { width:150px; text-align:center; background:#10141f; color:#fff; border-color:#445; }
+.lb { font-size:13px; opacity:.9; } .lb div { display:flex; gap:14px; justify-content:space-between; min-width:220px; }
+.rot { display:none; }
+
+/* ---- touch controls ("deck"): MOVE pad on the left, skill buttons on the right ---- */
+.deck { display:none; }
+.pad { position:relative; flex:1; touch-action:none; }
+.padhint { display:none; }
+.ring { display:none; position:absolute; width:112px; height:112px; margin:-56px 0 0 -56px; border:2px solid rgba(255,255,255,.35); border-radius:50%; pointer-events:none; }
+.nub { position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border-radius:50%; background:rgba(255,255,255,.5); }
+.tb { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.tb .r { display:flex; gap:8px; }
+.tb button { width:58px; height:58px; border-radius:50%; padding:0; font-size:11px; opacity:.9; touch-action:none; -webkit-tap-highlight-color:transparent; }
+.tb .big { width:84px; height:84px; background:#ffd200; color:#1a1400; font-size:13px; }
+@media (pointer: coarse) { .deck { display:flex; } }
+/* portrait phone: controls sit BELOW the arena instead of covering it */
+@media (pointer: coarse) and (orientation: portrait) {
+  .deck { position:relative; height:200px; margin-top:8px; gap:10px; }
+  .pad { background:rgba(255,255,255,.06); border-radius:14px; }
+  .padhint { display:block; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); opacity:.25; font-weight:800; letter-spacing:3px; font-size:13px; pointer-events:none; }
+  .tb { justify-content:flex-end; padding-bottom:4px; }
+  .rot { display:block; color:#ffd24a; }
+}
+/* landscape phone: overlay on the arena like a mobile MOBA */
+@media (pointer: coarse) and (orientation: landscape) {
+  .deck { position:absolute; inset:8px; pointer-events:none; }
+  .pad { flex:0 0 50%; pointer-events:auto; }
+  .tb { position:absolute; right:12px; bottom:12px; pointer-events:auto; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 450px) {
+  .tb button { width:46px; height:46px; font-size:10px; }
+  .tb .big { width:66px; height:66px; }
+}
+/* small screens: the menu is a full-screen sheet so it never gets squeezed into a tiny canvas */
+@media (max-width: 700px), (max-height: 520px) {
+  .ov { position:fixed; inset:0; z-index:50; border-radius:0; justify-content:flex-start; padding:18px 12px 28px; background:#05070c; }
+  .ov > :first-child { margin-top:auto; } .ov > :last-child { margin-bottom:auto; }
+}

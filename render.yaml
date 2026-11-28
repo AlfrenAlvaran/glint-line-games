@@ -1,0 +1,15 @@
+# One-click realtime server for Render (https://render.com): New + > Blueprint > pick this repo.
+# The website stays on Vercel; this only runs the multiplayer socket server.
+services:
+  - type: web
+    name: glint-elements-realtime
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run realtime
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET        # paste the SAME value you set on Vercel
+        sync: false
+      - key: CLIENT_ORIGIN     # e.g. https://glint-elements-jkms.vercel.app
+        sync: false
